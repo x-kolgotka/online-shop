@@ -28,6 +28,17 @@ class ApiTestCase(TestCase):
 
 
 class AuthProfileTests(ApiTestCase):
+    def test_user_can_receive_jwt_pair(self):
+        response = self.client.post(
+            "/api/auth/token/",
+            {"username": "buyer", "password": "strong-pass"},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn("access", response.data)
+        self.assertIn("refresh", response.data)
+
     def test_user_can_register_and_top_up_balance(self):
         response = self.client.post(
             "/api/auth/register/",
@@ -72,6 +83,16 @@ class ProductTests(ApiTestCase):
 
 
 class CartTests(ApiTestCase):
+    def test_user_sees_only_own_cart(self):
+        other_user = User.objects.create_user(username="other", password="strong-pass")
+        CartItem.objects.create(user=other_user, product=self.product, quantity=1)
+
+        self.auth(self.user)
+        response = self.client.get("/api/cart/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)
+
     def test_user_can_manage_own_cart(self):
         self.auth(self.user)
         response = self.client.post(
@@ -96,6 +117,24 @@ class CartTests(ApiTestCase):
 
 
 class CheckoutTests(ApiTestCase):
+    def test_checkout_checks_stock_before_charging(self):
+        self.user.balance = Decimal("1000.00")
+        self.user.save(update_fields=["balance"])
+        CartItem.objects.create(user=self.user, product=self.product, quantity=5)
+        self.product.stock = 2
+        self.product.save(update_fields=["stock"])
+        self.auth(self.user)
+
+        response = self.client.post("/api/orders/checkout/")
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("Недостаточно товара", str(response.data))
+        self.user.refresh_from_db()
+        self.product.refresh_from_db()
+        self.assertEqual(self.user.balance, Decimal("1000.00"))
+        self.assertEqual(self.product.stock, 2)
+        self.assertTrue(CartItem.objects.filter(user=self.user).exists())
+
     def test_checkout_checks_balance(self):
         self.auth(self.user)
         self.client.post("/api/cart/", {"product": self.product.id, "quantity": 2}, format="json")
