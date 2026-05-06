@@ -88,6 +88,36 @@ class FrontendProjectTests(TestCase):
         self.assertIn('href="/orders.html"', index_content)
         self.assertIn('href="/profile.html"', index_content)
 
+    def test_homepage_contains_marketplace_sections(self):
+        index_content = (BASE_DIR / "frontend" / "index.html").read_text()
+
+        self.assertIn("topbar", index_content)
+        self.assertIn("search-form", index_content)
+        self.assertIn("page-title", index_content)
+        self.assertIn("home-products-preview", index_content)
+
+    def test_auth_page_contains_modal_layout(self):
+        auth_content = (BASE_DIR / "frontend" / "auth.html").read_text()
+
+        self.assertIn("auth-layout", auth_content)
+        self.assertIn("auth-card", auth_content)
+        self.assertIn('id="login-form"', auth_content)
+        self.assertIn('id="register-form"', auth_content)
+
+    def test_frontend_uses_versioned_assets(self):
+        for path in (
+            "frontend/index.html",
+            "frontend/auth.html",
+            "frontend/catalog.html",
+            "frontend/cart.html",
+            "frontend/orders.html",
+            "frontend/profile.html",
+        ):
+            content = (BASE_DIR / path).read_text()
+            self.assertIn("/styles.css?v=20260506f", content)
+            self.assertIn("/app.js?v=20260506f", content)
+            self.assertIn("bootstrap", content.lower())
+
     def test_docker_compose_has_separate_frontend_service(self):
         compose_content = (BASE_DIR / "docker-compose.yml").read_text()
 

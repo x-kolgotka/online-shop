@@ -1,114 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Online Shop | Авторизация</title>
-    <link rel="stylesheet" href="/styles.css" />
+    <title>Online Shop | Вход</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="/styles.css?v=20260506f" />
   </head>
   <body data-page="auth">
-    <div class="site-shell">
-      <aside class="sidebar">
-        <div class="brand-block">
-          <a href="/index.html" class="brand-mark">OS</a>
-          <div>
-            <p class="eyebrow">Online Shop</p>
-            <h1>Кабинет покупателя</h1>
+    <div class="container auth-layout d-flex align-items-center justify-content-center py-4">
+      <main class="auth-card card shadow-sm rounded-4 w-100">
+        <div class="card-body p-3 p-lg-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="auth-brand">ONLINE SHOP <span>ID</span></div>
+            <a href="/index.html" class="auth-close btn btn-light rounded-circle border">×</a>
           </div>
-        </div>
-        <nav class="nav-links">
-          <a href="/index.html" data-nav="home">Обзор</a>
-          <a href="/auth.html" data-nav="auth">Вход и регистрация</a>
-          <a href="/catalog.html" data-nav="catalog">Каталог</a>
-          <a href="/cart.html" data-nav="cart">Корзина</a>
-          <a href="/orders.html" data-nav="orders">Заказы</a>
-          <a href="/profile.html" data-nav="profile">Профиль</a>
-        </nav>
-        <div class="sidebar-card">
-          <span class="status-label">API</span>
-          <strong id="api-status">Не проверено</strong>
-          <button id="check-api-button" class="secondary-button" type="button">Проверить API</button>
-        </div>
-      </aside>
 
-      <main class="workspace">
-        <header class="topbar">
-          <div>
-            <p class="topbar-label">Доступ к кабинету</p>
-            <h2>Вход и регистрация</h2>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <h1 class="page-title mb-3">Вход</h1>
+              <form id="login-form" class="d-grid gap-3">
+                <input name="username" type="text" class="form-control" placeholder="Username" required />
+                <input name="password" type="password" class="form-control" placeholder="Password" required />
+                <button type="submit" class="btn btn-primary">Войти</button>
+              </form>
+            </div>
+            <div class="col-lg-6">
+              <h2 class="section-title mb-3">Регистрация</h2>
+              <form id="register-form" class="d-grid gap-3">
+                <input name="username" type="text" class="form-control" placeholder="Username" required />
+                <input name="email" type="email" class="form-control" placeholder="Email" />
+                <input name="password" type="password" minlength="8" class="form-control" placeholder="Password" required />
+                <button type="submit" class="btn btn-outline-primary">Создать аккаунт</button>
+              </form>
+            </div>
           </div>
-          <div class="topbar-actions">
-            <div class="session-chip">
-              <span id="nav-username">Гость</span>
+
+          <div class="d-flex flex-column flex-lg-row justify-content-between gap-2 mt-4">
+            <div class="status-badge d-inline-flex align-items-center gap-2 rounded-pill px-3 py-2">
+              <span class="text-body-secondary small">API</span>
+              <strong id="api-status">Не проверено</strong>
+              <button id="check-api-button" type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3">Проверить</button>
+            </div>
+            <div class="session-badge d-inline-flex align-items-center gap-2 rounded-pill px-3 py-2">
+              <span id="nav-username" class="fw-semibold">Гость</span>
               <strong id="nav-balance">0.00</strong>
+              <button id="logout-button" type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3">Выйти</button>
             </div>
-            <button id="logout-button" class="secondary-button" type="button">Выйти</button>
           </div>
-        </header>
-
-        <section class="split-hero">
-          <article class="hero-card">
-            <div>
-              <p class="hero-kicker">Чистый вход в систему</p>
-              <h3>Отдельная страница для auth делает первый шаг понятным и спокойным.</h3>
-              <p>После входа можно перейти в каталог, профиль или корзину без перегруженного стартового экрана.</p>
-            </div>
-          </article>
-          <article class="content-card auth-side-card">
-            <h3>Что дальше</h3>
-            <ul class="bullet-list">
-              <li>Создайте аккаунт, если его ещё нет.</li>
-              <li>Получите JWT-сессию через форму входа.</li>
-              <li>Перейдите в каталог и начните собирать корзину.</li>
-            </ul>
-          </article>
-        </section>
-
-        <section class="two-column-grid">
-          <form id="register-form" class="content-card form-card">
-            <div class="section-head compact-head">
-              <div>
-                <p class="topbar-label">Новый аккаунт</p>
-                <h3>Регистрация</h3>
-              </div>
-            </div>
-            <label>
-              <span>Username</span>
-              <input name="username" type="text" required />
-            </label>
-            <label>
-              <span>Email</span>
-              <input name="email" type="email" />
-            </label>
-            <label>
-              <span>Password</span>
-              <input name="password" type="password" minlength="8" required />
-            </label>
-            <button type="submit">Создать аккаунт</button>
-          </form>
-
-          <form id="login-form" class="content-card form-card">
-            <div class="section-head compact-head">
-              <div>
-                <p class="topbar-label">Активная сессия</p>
-                <h3>Вход</h3>
-              </div>
-            </div>
-            <label>
-              <span>Username</span>
-              <input name="username" type="text" required />
-            </label>
-            <label>
-              <span>Password</span>
-              <input name="password" type="password" required />
-            </label>
-            <button type="submit">Войти</button>
-          </form>
-        </section>
-
-        <div id="message-box" class="message-box info">Формы авторизации готовы.</div>
+        </div>
       </main>
     </div>
-    <script src="/app.js" defer></script>
+
+    <div class="container app-shell pb-4">
+      <div id="message-box" class="message-box alert alert-primary border-0 shadow-sm mb-0">Готово.</div>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/app.js?v=20260506f" defer></script>
   </body>
 </html>
