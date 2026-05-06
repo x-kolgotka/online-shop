@@ -1,4 +1,5 @@
 from decimal import Decimal
+from pathlib import Path
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -9,6 +10,7 @@ from shop.models import CartItem, Order, Product
 
 
 User = get_user_model()
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class ApiTestCase(TestCase):
@@ -28,6 +30,12 @@ class ApiTestCase(TestCase):
 
 
 class AuthProfileTests(ApiTestCase):
+    def test_root_redirects_to_api_docs(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, status.HTTP_302_FOUND)
+        self.assertEqual(response.headers["Location"], "/api/docs/")
+
     def test_user_can_receive_jwt_pair(self):
         response = self.client.post(
             "/api/auth/token/",
@@ -55,6 +63,20 @@ class AuthProfileTests(ApiTestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         user.refresh_from_db()
         self.assertEqual(user.balance, Decimal("250.50"))
+
+
+class FrontendProjectTests(TestCase):
+    def test_frontend_files_exist(self):
+        self.assertTrue((BASE_DIR / "frontend" / "index.html").exists())
+        self.assertTrue((BASE_DIR / "frontend" / "app.js").exists())
+        self.assertTrue((BASE_DIR / "frontend" / "styles.css").exists())
+
+    def test_docker_compose_has_separate_frontend_service(self):
+        compose_content = (BASE_DIR / "docker-compose.yml").read_text()
+
+        self.assertIn("frontend:", compose_content)
+        self.assertIn("backend:", compose_content)
+        self.assertIn("nginx:alpine", compose_content)
 
 
 class ProductTests(ApiTestCase):

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Online Shop</p>
+          <h1>Панель покупателя</h1>
+          <p class="sidebar-copy">
+            Простой интерфейс для регистрации, покупок, управления корзиной и оформления заказов.
+          </p>
+        </div>
+        <div class="sidebar-status">
+          <div>
+            <span class="status-label">API</span>
+            <strong id="api-status">Не проверено</strong>
+          </div>
+          <button id="check-api-button" class="ghost-button">Проверить API</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="panel auth-panel">
+          <div class="panel-heading">
+            <h2>Авторизация</h2>
+            <p>Создайте аккаунт или войдите, чтобы управлять корзиной и заказами.</p>
+          </div>
+
+          <div class="auth-grid">
+            <form id="register-form" class="card form-card">
+              <h3>Регистрация</h3>
+              <label>
+                <span>Username</span>
+                <input name="username" type="text" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" />
+              </label>
+              <label>
+                <span>Password</span>
+                <input name="password" type="password" minlength="8" required />
+              </label>
+              <button type="submit">Создать аккаунт</button>
+            </form>
+
+            <form id="login-form" class="card form-card">
+              <h3>Вход</h3>
+              <label>
+                <span>Username</span>
+                <input name="username" type="text" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input name="password" type="password" required />
+              </label>
+              <button type="submit">Войти</button>
+              <button type="button" id="logout-button" class="ghost-button">Выйти</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="grid-panels">
+          <section class="panel card">
+            <div class="panel-heading">
+              <h2>Профиль</h2>
+              <p>Текущий пользователь и баланс.</p>
+            </div>
+            <div class="profile-metrics">
+              <div>
+                <span>Пользователь</span>
+                <strong id="profile-username">Гость</strong>
+              </div>
+              <div>
+                <span>Баланс</span>
+                <strong id="profile-balance">0.00</strong>
+              </div>
+            </div>
+            <form id="topup-form" class="inline-form">
+              <input name="amount" type="number" min="0.01" step="0.01" placeholder="Сумма пополнения" required />
+              <button type="submit">Пополнить</button>
+            </form>
+          </section>
+
+          <section class="panel card">
+            <div class="panel-heading">
+              <h2>Заказы</h2>
+              <p>История оформленных заказов.</p>
+            </div>
+            <div id="orders-list" class="list empty-state">Заказов пока нет.</div>
+          </section>
+        </section>
+
+        <section class="catalog-layout">
+          <section class="panel card">
+            <div class="panel-heading">
+              <h2>Товары</h2>
+              <p>Доступные позиции каталога.</p>
+            </div>
+            <div id="products-list" class="catalog-list empty-state">Загрузка товаров...</div>
+          </section>
+
+          <section class="panel card">
+            <div class="panel-heading">
+              <h2>Корзина</h2>
+              <p>Изменяйте количество и оформляйте заказ.</p>
+            </div>
+            <div id="cart-list" class="list empty-state">Корзина пуста.</div>
+            <div class="checkout-bar">
+              <div>
+                <span>Сумма корзины</span>
+                <strong id="cart-total">0.00</strong>
+              </div>
+              <button id="checkout-button">Оформить заказ</button>
+            </div>
+          </section>
+        </section>
+
+        <section class="message-bar">
+          <div id="message-box" class="message-box info">Интерфейс готов к работе.</div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

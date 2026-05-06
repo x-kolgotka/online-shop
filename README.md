@@ -1,6 +1,6 @@
 # Online Shop API
 
-REST API интернет-магазина на Django и Django REST Framework.
+Интернет-магазин с Django REST API и простым frontend-клиентом в отдельном контейнере.
 
 ## Что умеет
 
@@ -13,6 +13,7 @@ REST API интернет-магазина на Django и Django REST Framework.
 - списание баланса, списание склада, очистка корзины;
 - логирование успешного заказа в консоль;
 - OpenAPI/Swagger документация через drf-spectacular.
+- отдельный frontend-контейнер с экранами для авторизации, каталога, корзины, баланса и заказов.
 
 ## Запуск через Docker Compose
 
@@ -20,10 +21,12 @@ REST API интернет-магазина на Django и Django REST Framework.
 docker compose up --build
 ```
 
-После старта API доступен на `http://localhost:18000`.
+После старта frontend доступен на `http://localhost:13000`.
+Backend API доступен на `http://localhost:18000`.
 
 PostgreSQL внутри Docker доступен приложению как `db:5432`, а на хост публикуется как `localhost:55432`, чтобы не конфликтовать с локальным Postgres.
-Веб-приложение внутри Docker слушает `8000`, а на хост публикуется как `localhost:18000`, чтобы не конфликтовать с уже занятым `8000`.
+Backend внутри Docker слушает `8000`, а на хост публикуется как `localhost:18000`, чтобы не конфликтовать с уже занятым `8000`.
+Frontend-клиент публикуется на `localhost:13000`.
 
 Документация API:
 
@@ -59,16 +62,29 @@ python manage.py test
 - `GET /api/orders/` — заказы текущего пользователя.
 - `POST /api/orders/checkout/` — создать заказ из корзины.
 
+## Frontend
+
+Простой frontend-клиент вынесен в отдельный контейнер `frontend` и умеет:
+
+- регистрировать пользователя;
+- выполнять JWT-вход;
+- показывать профиль и баланс;
+- пополнять баланс;
+- показывать каталог товаров;
+- добавлять товары в корзину, менять количество и удалять;
+- оформлять заказ;
+- показывать список заказов.
+
 ## Пример сценария
 
 ```bash
-curl -X POST http://localhost:8000/api/auth/register/ \
+curl -X POST http://localhost:18000/api/auth/register/ \
   -H "Content-Type: application/json" \
   -d '{"username":"buyer","password":"very-strong-pass"}'
 ```
 
 ```bash
-curl -X POST http://localhost:8000/api/auth/token/ \
+curl -X POST http://localhost:18000/api/auth/token/ \
   -H "Content-Type: application/json" \
   -d '{"username":"buyer","password":"very-strong-pass"}'
 ```
