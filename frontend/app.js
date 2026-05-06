@@ -70,6 +70,7 @@ function syncHeaderSession() {
   if (balanceNode) {
     balanceNode.textContent = balance;
   }
+  renderAdminPanel();
 }
 
 async function loadProfile() {
@@ -177,6 +178,21 @@ function renderCatalog() {
   }
   list.className = "row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3";
   list.innerHTML = products.map((product) => productCard(product, false)).join("");
+}
+
+function renderAdminPanel() {
+  const toggle = getElement("product-create-toggle");
+  const panel = getElement("catalog-admin-panel");
+  if (!toggle || !panel) {
+    return;
+  }
+
+  if (state.profile) {
+    toggle.classList.remove("d-none");
+  } else {
+    toggle.classList.add("d-none");
+    panel.classList.add("d-none");
+  }
 }
 
 function renderCart() {
@@ -448,12 +464,61 @@ function attachStoreActions() {
   });
 }
 
+function attachProductCreate() {
+  const toggle = getElement("product-create-toggle");
+  const form = getElement("product-create-form");
+  const panel = getElement("catalog-admin-panel");
+
+  if (toggle && panel) {
+    toggle.addEventListener("click", () => {
+      if (!state.profile) {
+        return;
+      }
+      panel.classList.toggle("d-none");
+    });
+  }
+
+  if (!form) {
+    return;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!state.profile) {
+      setMessage("Сначала войдите в аккаунт.", "error");
+      return;
+    }
+
+    const payload = Object.fromEntries(new FormData(form).entries());
+    payload.price = Number(payload.price);
+    payload.stock = Number(payload.stock);
+
+    try {
+      await api("/api/products/", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      form.reset();
+      if (panel) {
+        panel.classList.add("d-none");
+      }
+      await loadProducts();
+      renderCatalog();
+      renderHome();
+      setMessage("Товар добавлен.", "success");
+    } catch (error) {
+      setMessage(`Ошибка добавления: ${error.message}`, "error");
+    }
+  });
+}
+
 async function bootstrap() {
   attachSearch();
   attachCommonButtons();
   attachAuthForms();
   attachTopup();
   attachStoreActions();
+  attachProductCreate();
 
   try {
     await loadProducts();

@@ -2,7 +2,7 @@ from rest_framework import mixins, permissions, response, status, viewsets
 from rest_framework.decorators import action
 
 from shop.models import CartItem, Order, Product
-from shop.permissions import IsAdminOrReadOnly
+from shop.permissions import IsProductEditorOrReadOnly
 from shop.serializers import CartItemSerializer, OrderSerializer, ProductSerializer
 from shop.services import create_order_from_cart
 
@@ -10,7 +10,7 @@ from shop.services import create_order_from_cart
 class ProductViewSet(viewsets.ModelViewSet):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    permission_classes = (IsAdminOrReadOnly,)
+    permission_classes = (IsProductEditorOrReadOnly,)
 
 
 class CartViewSet(viewsets.ModelViewSet):

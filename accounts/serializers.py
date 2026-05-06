@@ -22,8 +22,8 @@ class RegisterSerializer(serializers.ModelSerializer):
 class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ("id", "username", "email", "balance")
-        read_only_fields = ("id", "username", "balance")
+        fields = ("id", "username", "email", "balance", "is_staff")
+        read_only_fields = ("id", "username", "balance", "is_staff")
 
 
 class BalanceTopUpSerializer(serializers.Serializer):

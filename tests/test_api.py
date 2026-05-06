@@ -64,6 +64,14 @@ class AuthProfileTests(ApiTestCase):
         user.refresh_from_db()
         self.assertEqual(user.balance, Decimal("250.50"))
 
+    def test_profile_returns_staff_flag(self):
+        self.auth(self.admin)
+
+        response = self.client.get("/api/profile/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(response.data["is_staff"])
+
 
 class FrontendProjectTests(TestCase):
     def test_frontend_files_exist(self):
@@ -104,6 +112,13 @@ class FrontendProjectTests(TestCase):
         self.assertIn('id="login-form"', auth_content)
         self.assertIn('id="register-form"', auth_content)
 
+    def test_catalog_contains_product_create_menu(self):
+        catalog_content = (BASE_DIR / "frontend" / "catalog.html").read_text()
+
+        self.assertIn("catalog-admin-panel", catalog_content)
+        self.assertIn('id="product-create-form"', catalog_content)
+        self.assertIn('id="product-create-toggle"', catalog_content)
+
     def test_frontend_uses_versioned_assets(self):
         for path in (
             "frontend/index.html",
@@ -114,8 +129,8 @@ class FrontendProjectTests(TestCase):
             "frontend/profile.html",
         ):
             content = (BASE_DIR / path).read_text()
-            self.assertIn("/styles.css?v=20260506f", content)
-            self.assertIn("/app.js?v=20260506f", content)
+            self.assertIn("/styles.css?v=20260506g", content)
+            self.assertIn("/app.js?v=20260506g", content)
             self.assertIn("bootstrap", content.lower())
 
     def test_docker_compose_has_separate_frontend_service(self):
@@ -133,16 +148,16 @@ class ProductTests(ApiTestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["results"][0]["title"], "Keyboard")
 
-    def test_only_admin_can_create_product(self):
-        self.auth(self.user)
+    def test_guest_cannot_create_product(self):
         response = self.client.post(
             "/api/products/",
             {"title": "Mouse", "description": "", "price": "40.00", "stock": 10},
             format="json",
         )
-        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-        self.auth(self.admin)
+    def test_authenticated_user_can_create_product(self):
+        self.auth(self.user)
         response = self.client.post(
             "/api/products/",
             {"title": "Mouse", "description": "", "price": "40.00", "stock": 10},

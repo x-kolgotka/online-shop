@@ -156,6 +156,11 @@ body {
   font-size: 0.95rem;
 }
 
+.panel-subtle {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
 @media (max-width: 767.98px) {
   .search-form {
     grid-template-columns: 1fr;

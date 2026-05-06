@@ -10,7 +10,7 @@
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
       crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="/styles.css?v=20260506f" />
+    <link rel="stylesheet" href="/styles.css?v=20260506g" />
   </head>
   <body data-page="catalog">
     <div class="container app-shell py-3 py-lg-4">
@@ -52,8 +52,30 @@
           <div class="card-body p-3 p-lg-4">
             <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
               <h1 class="page-title mb-0">Каталог</h1>
-              <a href="/cart.html" class="btn btn-outline-primary btn-sm">Корзина</a>
+              <div class="d-flex gap-2">
+                <button id="product-create-toggle" type="button" class="btn btn-outline-secondary btn-sm d-none">Добавить товар</button>
+                <a href="/cart.html" class="btn btn-outline-primary btn-sm">Корзина</a>
+              </div>
             </div>
+            <section id="catalog-admin-panel" class="panel-subtle rounded-4 p-3 mb-3 d-none">
+              <form id="product-create-form" class="row g-2">
+                <div class="col-md-4">
+                  <input name="title" type="text" class="form-control" placeholder="Название" required />
+                </div>
+                <div class="col-md-3">
+                  <input name="price" type="number" min="0.01" step="0.01" class="form-control" placeholder="Цена" required />
+                </div>
+                <div class="col-md-2">
+                  <input name="stock" type="number" min="0" step="1" class="form-control" placeholder="Остаток" required />
+                </div>
+                <div class="col-md-3">
+                  <input name="description" type="text" class="form-control" placeholder="Описание" />
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary btn-sm">Сохранить</button>
+                </div>
+              </form>
+            </section>
             <div id="products-list" class="row row-cols-1 row-cols-md-2 row-cols-xl-4 g-3"></div>
           </div>
         </section>
@@ -66,6 +88,6 @@
       integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
       crossorigin="anonymous"
     ></script>
-    <script src="/app.js?v=20260506f" defer></script>
+    <script src="/app.js?v=20260506g" defer></script>
   </body>
 </html>
