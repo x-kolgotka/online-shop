@@ -1,1 +1,71 @@
-# online-shop
+# Online Shop API
+
+REST API интернет-магазина на Django и Django REST Framework.
+
+## Что умеет
+
+- регистрация, JWT-авторизация, профиль пользователя;
+- личный баланс пользователя и пополнение баланса;
+- просмотр товаров для всех пользователей;
+- создание, редактирование и удаление товаров только администратором;
+- корзина пользователя: добавить товар, изменить количество, удалить, посмотреть;
+- оформление заказа из корзины с проверкой остатков и баланса;
+- списание баланса, списание склада, очистка корзины;
+- логирование успешного заказа в консоль;
+- OpenAPI/Swagger документация через drf-spectacular.
+
+## Запуск через Docker Compose
+
+```bash
+docker compose up --build
+```
+
+После старта API доступен на `http://localhost:8000`.
+
+Документация API:
+
+- Swagger UI: `http://localhost:8000/api/docs/`
+- OpenAPI schema: `http://localhost:8000/api/schema/`
+
+## Локальный запуск для разработки
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+## Тесты
+
+```bash
+python manage.py test
+```
+
+## Основные endpoint'ы
+
+- `POST /api/auth/register/` — регистрация.
+- `POST /api/auth/token/` — получение JWT access/refresh.
+- `POST /api/auth/token/refresh/` — обновление access token.
+- `GET/PATCH /api/profile/` — профиль текущего пользователя.
+- `POST /api/profile/top-up/` — пополнение баланса.
+- `GET /api/products/` — список товаров.
+- `POST/PATCH/DELETE /api/products/{id}/` — управление товарами, только админ.
+- `GET/POST/PATCH/DELETE /api/cart/` — корзина текущего пользователя.
+- `GET /api/orders/` — заказы текущего пользователя.
+- `POST /api/orders/checkout/` — создать заказ из корзины.
+
+## Пример сценария
+
+```bash
+curl -X POST http://localhost:8000/api/auth/register/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"buyer","password":"very-strong-pass"}'
+```
+
+```bash
+curl -X POST http://localhost:8000/api/auth/token/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"buyer","password":"very-strong-pass"}'
+```
