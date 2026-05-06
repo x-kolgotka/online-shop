@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shop | Профиль</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="profile">
+    <div class="site-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <a href="/index.html" class="brand-mark">OS</a>
+          <div>
+            <p class="eyebrow">Online Shop</p>
+            <h1>Кабинет покупателя</h1>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="/index.html" data-nav="home">Обзор</a>
+          <a href="/auth.html" data-nav="auth">Вход и регистрация</a>
+          <a href="/catalog.html" data-nav="catalog">Каталог</a>
+          <a href="/cart.html" data-nav="cart">Корзина</a>
+          <a href="/orders.html" data-nav="orders">Заказы</a>
+          <a href="/profile.html" data-nav="profile">Профиль</a>
+        </nav>
+        <div class="sidebar-card">
+          <span class="status-label">API</span>
+          <strong id="api-status">Не проверено</strong>
+          <button id="check-api-button" class="secondary-button" type="button">Проверить API</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="topbar-label">Данные аккаунта</p>
+            <h2>Профиль</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="session-chip">
+              <span id="nav-username">Гость</span>
+              <strong id="nav-balance">0.00</strong>
+            </div>
+            <button id="logout-button" class="secondary-button" type="button">Выйти</button>
+          </div>
+        </header>
+
+        <section class="two-column-grid">
+          <article class="content-card">
+            <div class="section-head compact-head">
+              <div>
+                <p class="topbar-label">Текущий пользователь</p>
+                <h3>Профиль</h3>
+              </div>
+            </div>
+            <div class="stats-grid compact-stats">
+              <article class="stat-card">
+                <span>Username</span>
+                <strong id="profile-username">Гость</strong>
+              </article>
+              <article class="stat-card">
+                <span>Email</span>
+                <strong id="profile-email">Не указан</strong>
+              </article>
+              <article class="stat-card">
+                <span>Баланс</span>
+                <strong id="profile-balance">0.00</strong>
+              </article>
+            </div>
+          </article>
+
+          <form id="topup-form" class="content-card form-card">
+            <div class="section-head compact-head">
+              <div>
+                <p class="topbar-label">Баланс</p>
+                <h3>Пополнение</h3>
+              </div>
+            </div>
+            <label>
+              <span>Сумма</span>
+              <input name="amount" type="number" min="0.01" step="0.01" placeholder="Например, 500.00" required />
+            </label>
+            <button type="submit">Пополнить баланс</button>
+          </form>
+        </section>
+
+        <div id="message-box" class="message-box info">Профиль ожидает загрузку данных.</div>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

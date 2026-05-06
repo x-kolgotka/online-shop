@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shop | Заказы</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="orders">
+    <div class="site-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <a href="/index.html" class="brand-mark">OS</a>
+          <div>
+            <p class="eyebrow">Online Shop</p>
+            <h1>Кабинет покупателя</h1>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="/index.html" data-nav="home">Обзор</a>
+          <a href="/auth.html" data-nav="auth">Вход и регистрация</a>
+          <a href="/catalog.html" data-nav="catalog">Каталог</a>
+          <a href="/cart.html" data-nav="cart">Корзина</a>
+          <a href="/orders.html" data-nav="orders">Заказы</a>
+          <a href="/profile.html" data-nav="profile">Профиль</a>
+        </nav>
+        <div class="sidebar-card">
+          <span class="status-label">API</span>
+          <strong id="api-status">Не проверено</strong>
+          <button id="check-api-button" class="secondary-button" type="button">Проверить API</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="topbar-label">История покупок</p>
+            <h2>Заказы</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="session-chip">
+              <span id="nav-username">Гость</span>
+              <strong id="nav-balance">0.00</strong>
+            </div>
+            <a href="/catalog.html" class="secondary-link">Вернуться в каталог</a>
+            <button id="logout-button" class="secondary-button" type="button">Выйти</button>
+          </div>
+        </header>
+
+        <section class="content-card">
+          <div class="section-head">
+            <div>
+              <p class="topbar-label">Лента заказов</p>
+              <h3>Оформленные покупки</h3>
+            </div>
+          </div>
+          <div id="orders-list" class="stack-list"></div>
+        </section>
+
+        <div id="message-box" class="message-box info">История заказов загружается.</div>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

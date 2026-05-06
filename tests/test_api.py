@@ -67,9 +67,26 @@ class AuthProfileTests(ApiTestCase):
 
 class FrontendProjectTests(TestCase):
     def test_frontend_files_exist(self):
-        self.assertTrue((BASE_DIR / "frontend" / "index.html").exists())
-        self.assertTrue((BASE_DIR / "frontend" / "app.js").exists())
-        self.assertTrue((BASE_DIR / "frontend" / "styles.css").exists())
+        for path in (
+            "frontend/index.html",
+            "frontend/auth.html",
+            "frontend/catalog.html",
+            "frontend/cart.html",
+            "frontend/orders.html",
+            "frontend/profile.html",
+            "frontend/app.js",
+            "frontend/styles.css",
+        ):
+            self.assertTrue((BASE_DIR / path).exists(), msg=f"Missing {path}")
+
+    def test_frontend_home_links_to_feature_pages(self):
+        index_content = (BASE_DIR / "frontend" / "index.html").read_text()
+
+        self.assertIn('href="/auth.html"', index_content)
+        self.assertIn('href="/catalog.html"', index_content)
+        self.assertIn('href="/cart.html"', index_content)
+        self.assertIn('href="/orders.html"', index_content)
+        self.assertIn('href="/profile.html"', index_content)
 
     def test_docker_compose_has_separate_frontend_service(self):
         compose_content = (BASE_DIR / "docker-compose.yml").read_text()

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Shop | Авторизация</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body data-page="auth">
+    <div class="site-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <a href="/index.html" class="brand-mark">OS</a>
+          <div>
+            <p class="eyebrow">Online Shop</p>
+            <h1>Кабинет покупателя</h1>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="/index.html" data-nav="home">Обзор</a>
+          <a href="/auth.html" data-nav="auth">Вход и регистрация</a>
+          <a href="/catalog.html" data-nav="catalog">Каталог</a>
+          <a href="/cart.html" data-nav="cart">Корзина</a>
+          <a href="/orders.html" data-nav="orders">Заказы</a>
+          <a href="/profile.html" data-nav="profile">Профиль</a>
+        </nav>
+        <div class="sidebar-card">
+          <span class="status-label">API</span>
+          <strong id="api-status">Не проверено</strong>
+          <button id="check-api-button" class="secondary-button" type="button">Проверить API</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="topbar-label">Доступ к кабинету</p>
+            <h2>Вход и регистрация</h2>
+          </div>
+          <div class="topbar-actions">
+            <div class="session-chip">
+              <span id="nav-username">Гость</span>
+              <strong id="nav-balance">0.00</strong>
+            </div>
+            <button id="logout-button" class="secondary-button" type="button">Выйти</button>
+          </div>
+        </header>
+
+        <section class="split-hero">
+          <article class="hero-card">
+            <div>
+              <p class="hero-kicker">Чистый вход в систему</p>
+              <h3>Отдельная страница для auth делает первый шаг понятным и спокойным.</h3>
+              <p>После входа можно перейти в каталог, профиль или корзину без перегруженного стартового экрана.</p>
+            </div>
+          </article>
+          <article class="content-card auth-side-card">
+            <h3>Что дальше</h3>
+            <ul class="bullet-list">
+              <li>Создайте аккаунт, если его ещё нет.</li>
+              <li>Получите JWT-сессию через форму входа.</li>
+              <li>Перейдите в каталог и начните собирать корзину.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="two-column-grid">
+          <form id="register-form" class="content-card form-card">
+            <div class="section-head compact-head">
+              <div>
+                <p class="topbar-label">Новый аккаунт</p>
+                <h3>Регистрация</h3>
+              </div>
+            </div>
+            <label>
+              <span>Username</span>
+              <input name="username" type="text" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" minlength="8" required />
+            </label>
+            <button type="submit">Создать аккаунт</button>
+          </form>
+
+          <form id="login-form" class="content-card form-card">
+            <div class="section-head compact-head">
+              <div>
+                <p class="topbar-label">Активная сессия</p>
+                <h3>Вход</h3>
+              </div>
+            </div>
+            <label>
+              <span>Username</span>
+              <input name="username" type="text" required />
+            </label>
+            <label>
+              <span>Password</span>
+              <input name="password" type="password" required />
+            </label>
+            <button type="submit">Войти</button>
+          </form>
+        </section>
+
+        <div id="message-box" class="message-box info">Формы авторизации готовы.</div>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

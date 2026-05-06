@@ -3,131 +3,122 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Online Shop</title>
+    <title>Online Shop | Обзор</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
-    <div class="app-shell">
+  <body data-page="home">
+    <div class="site-shell">
       <aside class="sidebar">
-        <div>
-          <p class="eyebrow">Online Shop</p>
-          <h1>Панель покупателя</h1>
-          <p class="sidebar-copy">
-            Простой интерфейс для регистрации, покупок, управления корзиной и оформления заказов.
-          </p>
-        </div>
-        <div class="sidebar-status">
+        <div class="brand-block">
+          <a href="/index.html" class="brand-mark">OS</a>
           <div>
-            <span class="status-label">API</span>
-            <strong id="api-status">Не проверено</strong>
+            <p class="eyebrow">Online Shop</p>
+            <h1>Кабинет покупателя</h1>
           </div>
-          <button id="check-api-button" class="ghost-button">Проверить API</button>
+        </div>
+
+        <nav class="nav-links">
+          <a href="/index.html" data-nav="home">Обзор</a>
+          <a href="/auth.html" data-nav="auth">Вход и регистрация</a>
+          <a href="/catalog.html" data-nav="catalog">Каталог</a>
+          <a href="/cart.html" data-nav="cart">Корзина</a>
+          <a href="/orders.html" data-nav="orders">Заказы</a>
+          <a href="/profile.html" data-nav="profile">Профиль</a>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="status-label">API</span>
+          <strong id="api-status">Не проверено</strong>
+          <button id="check-api-button" class="secondary-button" type="button">Проверить API</button>
         </div>
       </aside>
 
-      <main class="main-content">
-        <section class="panel auth-panel">
-          <div class="panel-heading">
-            <h2>Авторизация</h2>
-            <p>Создайте аккаунт или войдите, чтобы управлять корзиной и заказами.</p>
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="topbar-label">Стартовая страница</p>
+            <h2>Все ключевые сценарии под рукой</h2>
           </div>
+          <div class="topbar-actions">
+            <div class="session-chip">
+              <span id="nav-username">Гость</span>
+              <strong id="nav-balance">0.00</strong>
+            </div>
+            <button id="logout-button" class="secondary-button" type="button">Выйти</button>
+          </div>
+        </header>
 
-          <div class="auth-grid">
-            <form id="register-form" class="card form-card">
-              <h3>Регистрация</h3>
-              <label>
-                <span>Username</span>
-                <input name="username" type="text" required />
-              </label>
-              <label>
-                <span>Email</span>
-                <input name="email" type="email" />
-              </label>
-              <label>
-                <span>Password</span>
-                <input name="password" type="password" minlength="8" required />
-              </label>
-              <button type="submit">Создать аккаунт</button>
-            </form>
-
-            <form id="login-form" class="card form-card">
-              <h3>Вход</h3>
-              <label>
-                <span>Username</span>
-                <input name="username" type="text" required />
-              </label>
-              <label>
-                <span>Password</span>
-                <input name="password" type="password" required />
-              </label>
-              <button type="submit">Войти</button>
-              <button type="button" id="logout-button" class="ghost-button">Выйти</button>
-            </form>
+        <section class="hero-card">
+          <div>
+            <p class="hero-kicker">Простая панель управления заказами</p>
+            <h3>Разнесли интерфейс по отдельным страницам, чтобы сценарии не мешали друг другу.</h3>
+            <p>
+              Авторизация, каталог, корзина, история заказов и пополнение баланса теперь живут в отдельных
+              экранах и быстрее считываются.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <a href="/catalog.html" class="primary-link">Открыть каталог</a>
+            <a href="/auth.html" class="secondary-link">Войти в аккаунт</a>
           </div>
         </section>
 
-        <section class="grid-panels">
-          <section class="panel card">
-            <div class="panel-heading">
-              <h2>Профиль</h2>
-              <p>Текущий пользователь и баланс.</p>
-            </div>
-            <div class="profile-metrics">
-              <div>
-                <span>Пользователь</span>
-                <strong id="profile-username">Гость</strong>
-              </div>
-              <div>
-                <span>Баланс</span>
-                <strong id="profile-balance">0.00</strong>
-              </div>
-            </div>
-            <form id="topup-form" class="inline-form">
-              <input name="amount" type="number" min="0.01" step="0.01" placeholder="Сумма пополнения" required />
-              <button type="submit">Пополнить</button>
-            </form>
-          </section>
-
-          <section class="panel card">
-            <div class="panel-heading">
-              <h2>Заказы</h2>
-              <p>История оформленных заказов.</p>
-            </div>
-            <div id="orders-list" class="list empty-state">Заказов пока нет.</div>
-          </section>
+        <section class="stats-grid">
+          <article class="stat-card">
+            <span>Баланс</span>
+            <strong id="home-balance">0.00</strong>
+            <p>Текущий доступный остаток на счёте.</p>
+          </article>
+          <article class="stat-card">
+            <span>Позиций в корзине</span>
+            <strong id="home-cart-count">0</strong>
+            <p>Сколько разных товаров ожидают оформления.</p>
+          </article>
+          <article class="stat-card">
+            <span>Заказов</span>
+            <strong id="home-order-count">0</strong>
+            <p>Оформленные покупки в вашем кабинете.</p>
+          </article>
         </section>
 
-        <section class="catalog-layout">
-          <section class="panel card">
-            <div class="panel-heading">
-              <h2>Товары</h2>
-              <p>Доступные позиции каталога.</p>
-            </div>
-            <div id="products-list" class="catalog-list empty-state">Загрузка товаров...</div>
-          </section>
-
-          <section class="panel card">
-            <div class="panel-heading">
-              <h2>Корзина</h2>
-              <p>Изменяйте количество и оформляйте заказ.</p>
-            </div>
-            <div id="cart-list" class="list empty-state">Корзина пуста.</div>
-            <div class="checkout-bar">
-              <div>
-                <span>Сумма корзины</span>
-                <strong id="cart-total">0.00</strong>
-              </div>
-              <button id="checkout-button">Оформить заказ</button>
-            </div>
-          </section>
+        <section class="shortcut-grid">
+          <a href="/auth.html" class="feature-card">
+            <h3>Авторизация</h3>
+            <p>Создайте аккаунт или получите JWT-сессию для дальнейших действий.</p>
+          </a>
+          <a href="/catalog.html" class="feature-card">
+            <h3>Каталог</h3>
+            <p>Просматривайте товары и отправляйте их в корзину по одному клику.</p>
+          </a>
+          <a href="/cart.html" class="feature-card">
+            <h3>Корзина</h3>
+            <p>Редактируйте количество, следите за суммой и оформляйте заказ.</p>
+          </a>
+          <a href="/orders.html" class="feature-card">
+            <h3>Заказы</h3>
+            <p>Проверяйте историю покупок и состав оформленных заказов.</p>
+          </a>
+          <a href="/profile.html" class="feature-card">
+            <h3>Профиль</h3>
+            <p>Смотрите баланс, имя пользователя и быстро пополняйте счёт.</p>
+          </a>
         </section>
 
-        <section class="message-bar">
-          <div id="message-box" class="message-box info">Интерфейс готов к работе.</div>
+        <section class="content-card">
+          <div class="section-head">
+            <div>
+              <p class="topbar-label">Быстрый просмотр</p>
+              <h3>Несколько товаров из каталога</h3>
+            </div>
+            <a href="/catalog.html" class="text-link">Смотреть всё</a>
+          </div>
+          <div id="home-products-preview" class="preview-grid"></div>
         </section>
+
+        <div id="message-box" class="message-box info">Главная страница готова.</div>
       </main>
     </div>
 
-    <script src="/app.js"></script>
+    <script src="/app.js" defer></script>
   </body>
 </html>
