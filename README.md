@@ -20,12 +20,15 @@ REST API интернет-магазина на Django и Django REST Framework.
 docker compose up --build
 ```
 
-После старта API доступен на `http://localhost:8000`.
+После старта API доступен на `http://localhost:18000`.
+
+PostgreSQL внутри Docker доступен приложению как `db:5432`, а на хост публикуется как `localhost:55432`, чтобы не конфликтовать с локальным Postgres.
+Веб-приложение внутри Docker слушает `8000`, а на хост публикуется как `localhost:18000`, чтобы не конфликтовать с уже занятым `8000`.
 
 Документация API:
 
-- Swagger UI: `http://localhost:8000/api/docs/`
-- OpenAPI schema: `http://localhost:8000/api/schema/`
+- Swagger UI: `http://localhost:18000/api/docs/`
+- OpenAPI schema: `http://localhost:18000/api/schema/`
 
 ## Локальный запуск для разработки
 
